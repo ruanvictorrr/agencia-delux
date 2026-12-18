@@ -1,0 +1,5 @@
+.DS_Store
+_src/
+_thumbs/
+.playwright-mcp/
+node_modules/
