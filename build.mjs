@@ -97,7 +97,7 @@ const nav = (p, home, current = home ? "home" : "") => {
 const footer = (p) => `
 <footer class="footer" id="contato">
   <div class="footer__top">
-    <h2 class="footer__title" data-reveal>Bora viver<br>uma <em>DeLux?</em></h2>
+    <h2 class="footer__title" data-reveal>Bora viver<br>uma <em class="zap zap--late" data-text="DeLux?">DeLux?</em></h2>
     <a class="btn btn--accent magnetic" href="${IG}" target="_blank" rel="noopener"><i class="ph-bold ph-instagram-logo" aria-hidden="true"></i> Seguir @agenciadelux</a>
   </div>
   <div class="footer__grid">
@@ -147,7 +147,7 @@ const card = (e, p = "", href = `eventos/${e.slug}.html`) => {
           ${media}
         </div>
         <div class="card__body">
-          <h3 class="card__title">${esc(e.name)}</h3>
+          <h3 class="card__title"><span class="zap zap--light zap--hover" data-text="${esc(e.name)}">${esc(e.name)}</span></h3>
           <p class="card__text">${esc(e.short)}</p>
           <span class="card__go" aria-hidden="true"><i class="ph-bold ph-arrow-up-right"></i></span>
         </div>
@@ -261,7 +261,7 @@ ${nav("", true)}
 
   <section class="photos" id="fotos">
     <div class="photos__aside">
-      <h2 class="photos__title" data-reveal>Encontre suas fotos vivendo uma DeLux.</h2>
+      <h2 class="photos__title" data-reveal>Encontre suas fotos vivendo uma <span class="zap zap--light" data-text="DeLux.">DeLux.</span></h2>
       <p data-reveal>Cadastre-se e receba o link dos álbuns de cada festa, além de novidades e descontos antes de todo mundo.</p>
       <form class="form" data-form novalidate>
         <div class="field">
@@ -345,7 +345,7 @@ ${nav(p, false, e.slug)}
     <div class="ev-hero__media" data-ev-media>${heroMedia}</div>
     <div class="ev-hero__content">
       ${e.logo && h.type !== "art" ? `<img class="ev-hero__logo" src="${img(p, e.logo)}" alt="" data-intro>` : ""}
-      <h1 class="ev-hero__title"><span class="line"><span data-intro-line>${esc(e.name)}</span></span></h1>
+      <h1 class="ev-hero__title"><span class="line"><span data-intro-line><span class="zap zap--light zap--title" data-text="${esc(e.name)}">${esc(e.name)}</span></span></span></h1>
       <p class="ev-hero__short" data-intro>${esc(e.short)}</p>
     </div>
   </section>
