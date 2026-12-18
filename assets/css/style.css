@@ -76,7 +76,7 @@ body::after {
   letter-spacing: -0.01em;
 }
 em { font-style: italic; color: var(--accent); }
-.line { display: block; overflow: hidden; padding-bottom: 0.06em; }
+.line { display: block; overflow: hidden; padding: 0.16em 0 0.06em; margin-top: -0.16em; } /* folga em cima p/ acentos (Ã, Ó) não serem cortados */
 .line > span { display: inline-block; will-change: transform; }
 /* estado inicial da entrada (só quando o JS de animação está ativo) */
 .js [data-intro-line] { transform: translateY(110%); }
@@ -563,3 +563,20 @@ em { font-style: italic; color: var(--accent); }
 /* entrada do cabeçalho: usa a propriedade "translate" (separada de "transform", que o is-hidden usa) */
 @keyframes nav-in { from { translate: 0 -100%; } to { translate: 0 0; } }
 html.js .nav { animation: nav-in 1.2s cubic-bezier(.16, 1, .3, 1) .15s both; }
+
+/* ---------- tilt de energia: outros lugares ---------- */
+/* rodapé: defasado para não coincidir com o topo da página */
+.zap--late, .zap--late::before, .zap--late::after { animation-delay: -0.9s; }
+/* nome da festa no topo: ciclo mais longo, o choque é mais raro */
+.zap--title, .zap--title::before, .zap--title::after { animation-duration: 5.2s; animation-delay: -3.4s; }
+/* cards: parado; dá o choque só no hover do card (e repete enquanto o mouse estiver em cima) */
+.zap--hover { text-shadow: none; }
+.zap--hover, .zap--hover::before, .zap--hover::after { animation-play-state: paused; animation-delay: -1.8s; }
+.card:hover .zap--hover, .card:hover .zap--hover::before, .card:hover .zap--hover::after { animation-play-state: running; animation-duration: 1.4s; }
+@media (hover: none) { .zap--hover, .zap--hover::before, .zap--hover::after { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .zap, .zap::before, .zap::after { animation: none !important; } }
+
+/* ícones das redes só no desktop largo (vem depois de .nav__social para valer) */
+@media (max-width: 1180px) { .nav__social { display: none; } }
+
+@media (max-width: 1024px) { .nav { display: flex; justify-content: space-between; } .nav__cta { margin-left: auto; } }
